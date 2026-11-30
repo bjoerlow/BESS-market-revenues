@@ -1,5 +1,5 @@
 {
-  "_comment": "Faktiskt utfall från GreenVoltis anläggningar i drift. total = intäkt i EUR för hela anläggningen efter kostnader för elinköp, obalanser och Nord Pool-avgifter, före GreenVoltis optimeringsavgift. availability = andel av månaden i drift. Komponentuppdelning och budvolymer finns i bess-pipeline/data/actuals_internal.json och publiceras inte.",
+  "_comment": "Faktiskt utfall från GreenVoltis anläggningar i drift. total = intäkt i EUR för hela anläggningen efter kostnaden för elinköp, före GreenVoltis optimeringsavgift (slutlig månadsstängning i GreenVoltis rapporteringsverktyg). availability = andel av månaden i drift. Komponentuppdelning och budvolymer finns i bess-pipeline/data/actuals_internal.json och publiceras inte.",
   "strategy_versions": [
     {
       "from": "2025-09",

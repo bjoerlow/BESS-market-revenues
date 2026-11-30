@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-17T08:42:28+00:00",
-  "source_generated_at": "2026-11-17T09:40:12.741263",
+  "generated_at": "2026-11-30T10:27:02+00:00",
+  "source_generated_at": "2026-11-30T11:25:46.952552",
   "strategy": "mfrr_opt",
   "strategy_label": "GreenVoltis Multi-Market Optimization",
   "duration_h": 2,
@@ -30,28 +30,28 @@
     "netting_source": 0.5,
     "netting_target": null,
     "eam_restore": false,
-    "note": "Raw pipeline values. The energy block (EAM + intraday) and the extra intraday arbitrage are modelled natively and calibrated against plant settlements.",
+    "note": "Raw pipeline values. The energy block (EAM + intraday) is modelled natively and calibrated against plant settlements. 2h activation volume measured on SE4 quarter-hour data (timed restore); extra intraday arbitrage excluded until in live operation (30 Nov 2026).",
     "per_zone": {
       "SE1": {
-        "raw_annual": 230401,
+        "raw_annual": 229985,
         "intraday_uplift_annual": 0,
         "eam_restore_annual": 0,
         "uplift_pct": 0.0
       },
       "SE2": {
-        "raw_annual": 180306,
+        "raw_annual": 179906,
         "intraday_uplift_annual": 0,
         "eam_restore_annual": 0,
         "uplift_pct": 0.0
       },
       "SE3": {
-        "raw_annual": 168293,
+        "raw_annual": 164369,
         "intraday_uplift_annual": 0,
         "eam_restore_annual": 0,
         "uplift_pct": 0.0
       },
       "SE4": {
-        "raw_annual": 306689,
+        "raw_annual": 297626,
         "intraday_uplift_annual": 0,
         "eam_restore_annual": 0,
         "uplift_pct": 0.0
@@ -59,35 +59,35 @@
     }
   },
   "duration_multipliers": {
-    "1": 0.839,
+    "1": 0.851,
     "2": 1.0,
-    "3": 1.13,
-    "4": 1.26
+    "3": 1.129,
+    "4": 1.257
   },
   "duration_multipliers_by_zone": {
     "SE1": {
-      "1": 0.901,
+      "1": 0.903,
       "2": 1.0,
-      "3": 1.083,
-      "4": 1.167
+      "3": 1.085,
+      "4": 1.169
     },
     "SE2": {
-      "1": 0.862,
+      "1": 0.864,
       "2": 1.0,
-      "3": 1.118,
-      "4": 1.236
+      "3": 1.119,
+      "4": 1.239
     },
     "SE3": {
-      "1": 0.754,
+      "1": 0.772,
       "2": 1.0,
-      "3": 1.203,
-      "4": 1.405
+      "3": 1.198,
+      "4": 1.395
     },
     "SE4": {
-      "1": 0.84,
+      "1": 0.866,
       "2": 1.0,
-      "3": 1.115,
-      "4": 1.231
+      "3": 1.112,
+      "4": 1.224
     }
   },
   "duration_benchmarked": [
@@ -128,7 +128,7 @@
   "zones": {
     "SE1": {
       "2026-01": 19330,
-      "2026-02": 17130,
+      "2026-02": 16783,
       "2026-03": 21783,
       "2026-04": 23635,
       "2026-05": 19417,
@@ -140,7 +140,7 @@
     },
     "SE2": {
       "2026-01": 19807,
-      "2026-02": 17394,
+      "2026-02": 17061,
       "2026-03": 18650,
       "2026-04": 11581,
       "2026-05": 15256,
@@ -158,21 +158,21 @@
       "2026-05": 17073,
       "2026-06": 16236,
       "2026-07": 11436,
-      "2026-08": 10566,
-      "2026-09": 11459,
-      "2026-10": 11932
+      "2026-08": 9758,
+      "2026-09": 10342,
+      "2026-10": 10587
     },
     "SE4": {
-      "2026-01": 23619,
+      "2026-01": 23019,
       "2026-02": 20753,
       "2026-03": 24745,
-      "2026-04": 17685,
+      "2026-04": 17576,
       "2026-05": 21310,
-      "2026-06": 22401,
-      "2026-07": 28695,
-      "2026-08": 18603,
-      "2026-09": 27706,
-      "2026-10": 50057
+      "2026-06": 22170,
+      "2026-07": 27296,
+      "2026-08": 17636,
+      "2026-09": 26427,
+      "2026-10": 47090
     }
   }
 }

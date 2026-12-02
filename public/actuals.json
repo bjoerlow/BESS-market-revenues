@@ -1,5 +1,5 @@
 {
-  "_comment": "Faktiskt utfall från GreenVoltis anläggningar i drift. total = intäkt i EUR för hela anläggningen efter kostnaden för elinköp, före GreenVoltis optimeringsavgift (slutlig månadsstängning i GreenVoltis rapporteringsverktyg). availability = andel av månaden i drift. Komponentuppdelning och budvolymer finns i bess-pipeline/data/actuals_internal.json och publiceras inte.",
+  "_comment": "Faktiskt utfall visas inte publikt tills vidare (beslut 2 dec 2026). Utfallen finns internt i bess-pipeline/data/actuals_internal.json.",
   "strategy_versions": [
     {
       "from": "2025-09",
@@ -7,108 +7,5 @@
       "note": "mFRR CM+EAM dygnet runt med intradagsnettning"
     }
   ],
-  "actuals": {
-    "SE2": [
-      {
-        "year_month": "2026-04",
-        "site": "Kund",
-        "mw": 1.0,
-        "duration_h": 2.5,
-        "total": 11255,
-        "availability": 1.0,
-        "note_sv": "",
-        "note_en": ""
-      },
-      {
-        "year_month": "2026-05",
-        "site": "Kund",
-        "mw": 1.0,
-        "duration_h": 2.5,
-        "total": 15059,
-        "availability": 1.0,
-        "note_sv": "",
-        "note_en": "",
-        "source": ""
-      },
-      {
-        "year_month": "2026-06",
-        "site": "Kund",
-        "mw": 1.0,
-        "duration_h": 2.5,
-        "total": 17863,
-        "availability": 1.0,
-        "note_sv": "",
-        "note_en": "",
-        "source": ""
-      },
-      {
-        "year_month": "2026-07",
-        "site": "Kund",
-        "mw": 1.0,
-        "duration_h": 2.5,
-        "total": 16893,
-        "availability": 0.952,
-        "note_sv": "Ur drift halva 30 juli och hela 31 juli (29,5 av 31 dygn).",
-        "note_en": "Offline for half of 30 July and all of 31 July (29.5 of 31 days).",
-        "source": ""
-      },
-      {
-        "year_month": "2026-08",
-        "site": "Kund",
-        "mw": 1.0,
-        "duration_h": 2.5,
-        "total": 13917,
-        "availability": 1.0,
-        "note_sv": "",
-        "note_en": "",
-        "source": ""
-      },
-      {
-        "year_month": "2026-09",
-        "site": "Kund",
-        "mw": 1.0,
-        "duration_h": 2.5,
-        "total": 11512,
-        "availability": 1.0,
-        "note_sv": "",
-        "note_en": "",
-        "source": ""
-      },
-      {
-        "year_month": "2026-10",
-        "site": "Kund",
-        "mw": 1.0,
-        "duration_h": 2.5,
-        "total": 6935,
-        "availability": 1.0,
-        "note_sv": "",
-        "note_en": "",
-        "source": ""
-      }
-    ],
-    "SE4": [
-      {
-        "year_month": "2026-09",
-        "site": "Kund",
-        "mw": 1.0,
-        "duration_h": 1.0,
-        "total": 21765,
-        "availability": 1.0,
-        "note_sv": "",
-        "note_en": "",
-        "source": ""
-      },
-      {
-        "year_month": "2026-10",
-        "site": "Kund",
-        "mw": 1.0,
-        "duration_h": 1.0,
-        "total": 41717,
-        "availability": 0.9677,
-        "note_sv": "Driftstopp 10–11 oktober; 30 av 31 dygn med handel enligt månadsstängningen.",
-        "note_en": "Outage 10–11 October; 30 of 31 days traded per the monthly close.",
-        "source": ""
-      }
-    ]
-  }
+  "actuals": {}
 }

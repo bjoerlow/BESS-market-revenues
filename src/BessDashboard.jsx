@@ -66,7 +66,7 @@ const TXT={
   zone:"Elområde",dura:"Uthållighet",period:"Period",light:"☀ Ljust",dark:"● Mörkt",show:"Visa",
   loading:"Laddar data…",mo:"mån",months:"månader",last:"Senaste",allMonths:"Alla månader",eurMo:"EUR/mån",
   noData:"mFRR CM/EAM-data saknas",noDataRest:"— ladda ner CSV från mimer.svk.se → data/manual/",
-  ffr:"FFR",ffrOff:"Utan",ffrOn:"Med",
+  ffr:"FFR",ffrOff:"Utan",ffrOn:"Med",ffrTitle:"Visa med FFR (snabb frekvensreserv)",ffrTeaser:"FFR ingår inte i siffrorna som standard. Slå på för att se vad FFR hade tillfört 2026.",
   ffrInfo:"FFR (snabb frekvensreserv) ingår inte i siffrorna som standard. FFR upphandlas en gång per år och GreenVoltis förkvalificerar nya resurser inför varje ny upphandling. Med FFR visas vad deltagande hade tillfört under 2026 års upphandlingsperiod (från 28 april), räknat på Svenska kraftnäts avropade timmar och marginalpriser och efter vad samma effekt annars hade tjänat. Clean Horizons index innehåller inte FFR.",
   ffrNone:"I {a} hade FFR inte lönat sig 2026 vid {d} – andra marknader betalade mer i de avropade timmarna. Tillägget är därför 0.",
   ffrAdd:"FFR tillför {v} under perioden.",
@@ -92,7 +92,7 @@ const TXT={
   cmUp:"mFRR CM upp",cmDown:"mFRR CM ned",energy:"Energi (spot/EAM)",
   ceilSub:"Perfekt framförhållning per kvart · SoC, uthållighet och cykelbudget respekterade · referensvärde, ej uppnåeligt",
   shareCeil:"Andel av tak",convShare:"Konventionell andel",
-  hComparison:"Vår intäkt månad för månad, med Clean Horizons index och marknadens tak som referens. Punkterna är faktiskt utfall från anläggning i drift.",
+  hComparison:"Vår intäkt månad för månad, med Clean Horizons index och marknadens tak som referens.",
   hMfrr:"Hur intäkten fördelas mellan mFRR upp och ned, och vad en konventionell aggregator hade fått med samma priser.",
   hCeil:"Vad en perfekt optimerare hade tjänat med facit i hand. Visar hur stor del av marknadens värde vi faktiskt fångar.",
   hBattery:"Ange ditt batteris effekt, energi och elprisområde och se vad det hade tjänat under 2026 med GreenVoltis optimering.",
@@ -172,7 +172,7 @@ const TXT={
   zone:"Bidding zone",dura:"Duration",period:"Period",light:"☀ Light",dark:"● Dark",show:"Show",
   loading:"Loading data…",mo:"mo",months:"months",last:"Last",allMonths:"All months",eurMo:"EUR/month",
   noData:"mFRR CM/EAM data missing",noDataRest:"— download CSV from mimer.svk.se → data/manual/",
-  ffr:"FFR",ffrOff:"Without",ffrOn:"With",
+  ffr:"FFR",ffrOff:"Without",ffrOn:"With",ffrTitle:"Show with FFR (Fast Frequency Reserve)",ffrTeaser:"FFR is not included in the figures by default. Switch on to see what FFR would have added in 2026.",
   ffrInfo:"FFR (Fast Frequency Reserve) is not included in the figures by default. FFR is procured once a year and GreenVoltis prequalifies new assets ahead of each tender. With FFR shows what participation would have added during the 2026 procurement period (from 28 April), based on Svenska kraftnät's called hours and marginal prices and net of what the same capacity would otherwise have earned. Clean Horizon's index does not include FFR.",
   ffrNone:"In {a} FFR would not have paid off in 2026 at {d} – other markets paid more in the called hours. The addition is therefore 0.",
   ffrAdd:"FFR adds {v} over the period.",
@@ -198,7 +198,7 @@ const TXT={
   cmUp:"mFRR CM up",cmDown:"mFRR CM down",energy:"Energy (spot/EAM)",
   ceilSub:"Perfect foresight per quarter-hour · SoC, endurance and cycle budget respected · reference value, not attainable",
   shareCeil:"Share of ceiling",convShare:"Conventional share",
-  hComparison:"Our revenue month by month, with the Clean Horizon index and the market ceiling as references. Dots are realised outcomes from an operating site.",
+  hComparison:"Our revenue month by month, with the Clean Horizon index and the market ceiling as references.",
   hMfrr:"How revenue splits between mFRR up and down, and what a conventional aggregator would have earned on the same prices.",
   hCeil:"What a perfect optimiser would have earned with hindsight. Shows how much of the market value we actually capture.",
   hBattery:"Enter your battery's power, energy and bidding zone to see what it would have earned in 2026 with GreenVoltis optimisation.",
@@ -733,16 +733,27 @@ export default function Dashboard(){
           <div style={{width:1,height:18,background:t.bd,margin:"0 8px"}}/>
           <span style={{fontSize:9,color:t.dm,textTransform:"uppercase",letterSpacing:"0.08em"}}>{L.period}</span>
           {TR.map(r=><Pill key={r.k} active={tr===r.k} onClick={()=>setTr(r.k)} small t={t}>{r.l[lang]}</Pill>)}
-          {ffrData&&<><div style={{width:1,height:18,background:t.bd,margin:"0 8px"}}/>
-          <span style={{fontSize:9,color:t.dm,textTransform:"uppercase",letterSpacing:"0.08em"}}>{L.ffr}</span>
-          <Pill active={!ffrOn} onClick={()=>setFfrOn(false)} small t={t}>{L.ffrOff}</Pill>
-          <Pill active={ffrOn} onClick={()=>setFfrOn(true)} small t={t}>{L.ffrOn}</Pill></>}
           <div style={{flex:1}}/><span style={{fontSize:11,color:t.mu,fontFamily:"'JetBrains Mono'"}}>{mw} MW · {mw*dur} MWh · C/{dur}</span>
         </div>}
-        {view!=="battery"&&ffrData&&ffrOn&&(<div style={{marginBottom:16,padding:"12px 16px",background:t.card,border:`1px solid ${t.bd}`,borderRadius:8,fontSize:11,color:t.mu,lineHeight:1.55}}>
-          {L.ffrInfo}{" "}<strong style={{color:t.tx}}>{ffrIn
-            ?L.ffrAdd.replace("{v}",fmtE(months.reduce((a,m)=>a+(m.ffr||0),0)))
-            :L.ffrNone.replace("{a}",area).replace("{d}",`${dur}h`)}</strong></div>)}
+        {view!=="battery"&&ffrData&&(()=>{const fc=isDark?"#a78bfa":"#7c3aed";return(
+        <div style={{marginBottom:16,padding:"14px 16px",background:fc+(ffrOn?"18":"0d"),border:`1.5px solid ${fc}${ffrOn?"":"80"}`,borderRadius:10}}>
+          <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
+            <button role="switch" aria-checked={ffrOn} aria-label={L.ffrTitle} onClick={()=>setFfrOn(!ffrOn)}
+              style={{position:"relative",width:46,height:26,flex:"0 0 auto",borderRadius:13,border:"none",cursor:"pointer",
+                background:ffrOn?fc:(isDark?"#475569":"#cbd5e1"),transition:"background 0.2s"}}>
+              <span style={{position:"absolute",top:3,left:ffrOn?23:3,width:20,height:20,borderRadius:10,background:"#fff",
+                boxShadow:"0 1px 3px rgba(0,0,0,0.3)",transition:"left 0.2s"}}/></button>
+            <div style={{flex:"1 1 260px",cursor:"pointer"}} onClick={()=>setFfrOn(!ffrOn)}>
+              <div style={{fontSize:13,fontWeight:600,color:t.tx}}>{L.ffrTitle}</div>
+              <div style={{fontSize:11,color:t.mu,marginTop:2}}>{L.ffrTeaser}</div></div>
+            {ffrOn&&<div style={{fontSize:13,fontWeight:600,color:fc,fontFamily:"'JetBrains Mono'"}}>
+              {ffrIn?`+${fmtE(months.reduce((a,m)=>a+(m.ffr||0),0))}`:"±€0"}</div>}
+          </div>
+          {ffrOn&&<div style={{marginTop:10,paddingTop:10,borderTop:`1px solid ${fc}30`,fontSize:11,color:t.mu,lineHeight:1.55}}>
+            {L.ffrInfo}{" "}<strong style={{color:t.tx}}>{ffrIn
+              ?L.ffrAdd.replace("{v}",fmtE(months.reduce((a,m)=>a+(m.ffr||0),0)))
+              :L.ffrNone.replace("{a}",area).replace("{d}",`${dur}h`)}</strong></div>}
+        </div>);})()}
         {noMfrr&&(<div style={{marginBottom:16,padding:"12px 16px",background:amb+"12",border:`1px solid ${amb}30`,borderRadius:8,fontSize:11,color:amb}}>
           ⚠ <strong>{L.noData}</strong> {L.noDataRest}</div>)}
         {view!=="battery"&&<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:16}}>

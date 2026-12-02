@@ -66,6 +66,10 @@ const TXT={
   zone:"Elområde",dura:"Uthållighet",period:"Period",light:"☀ Ljust",dark:"● Mörkt",show:"Visa",
   loading:"Laddar data…",mo:"mån",months:"månader",last:"Senaste",allMonths:"Alla månader",eurMo:"EUR/mån",
   noData:"mFRR CM/EAM-data saknas",noDataRest:"— ladda ner CSV från mimer.svk.se → data/manual/",
+  ffr:"FFR",ffrOff:"Utan",ffrOn:"Med",
+  ffrInfo:"FFR (snabb frekvensreserv) ingår inte i siffrorna som standard. FFR upphandlas en gång per år och GreenVoltis förkvalificerar nya resurser inför varje ny upphandling. Med FFR visas vad deltagande hade tillfört under 2026 års upphandlingsperiod (från 28 april), räknat på Svenska kraftnäts avropade timmar och marginalpriser och efter vad samma effekt annars hade tjänat. Clean Horizons index innehåller inte FFR.",
+  ffrNone:"I {a} hade FFR inte lönat sig 2026 vid {d} – andra marknader betalade mer i de avropade timmarna. Tillägget är därför 0.",
+  ffrAdd:"FFR tillför {v} under perioden.",
   ceiling:"Marknadstak",foresight:"perfekt framförhållning",ofCeil:"av tak",
   inclImb:"inkl. obalans",
   tComparison:"Intäkt & benchmark",tMfrr:"mFRR upp vs ned",tDa:"Day-ahead & obalans",tTable:"Månadstabell",
@@ -168,6 +172,10 @@ const TXT={
   zone:"Bidding zone",dura:"Duration",period:"Period",light:"☀ Light",dark:"● Dark",show:"Show",
   loading:"Loading data…",mo:"mo",months:"months",last:"Last",allMonths:"All months",eurMo:"EUR/month",
   noData:"mFRR CM/EAM data missing",noDataRest:"— download CSV from mimer.svk.se → data/manual/",
+  ffr:"FFR",ffrOff:"Without",ffrOn:"With",
+  ffrInfo:"FFR (Fast Frequency Reserve) is not included in the figures by default. FFR is procured once a year and GreenVoltis prequalifies new assets ahead of each tender. With FFR shows what participation would have added during the 2026 procurement period (from 28 April), based on Svenska kraftnät's called hours and marginal prices and net of what the same capacity would otherwise have earned. Clean Horizon's index does not include FFR.",
+  ffrNone:"In {a} FFR would not have paid off in 2026 at {d} – other markets paid more in the called hours. The addition is therefore 0.",
+  ffrAdd:"FFR adds {v} over the period.",
   ceiling:"Market ceiling",foresight:"perfect foresight",ofCeil:"of ceiling",
   inclImb:"incl. imbalance",
   tComparison:"Revenue & benchmark",tMfrr:"mFRR up vs down",tDa:"Day-ahead & imbalance",tTable:"Monthly table",
@@ -329,7 +337,7 @@ function genArea(){
 }
 function genSyn(){const m=genArea();return{SE1:m,SE2:m,SE3:m,SE4:m};}
 
-function tx(raw,dur,mw,lang){
+function tx(raw,dur,mw,lang,ffrOn){
   const label=(()=>{try{const[y,m]=raw.year_month.split("-");return new Date(+y,+m-1).toLocaleString(lang==="en"?"en-GB":"sv-SE",{year:"numeric",month:"short"});}catch{return raw.year_month;}})();
   const r={label,ym:raw.year_month};
   SIDS.forEach(sid=>{r[sid]=Math.round((raw[`${sid}_${dur}h`]||0)*mw);});
@@ -350,6 +358,10 @@ function tx(raw,dur,mw,lang){
   r.idExtra=Math.round((raw[`gv_id_extra_${dur}h`]||0)*mw);
   r.fcrnPot=Math.round((raw[`fcrn_potential_${dur}h`]||0)*mw);
   r.fcrnIn=raw.fcrn_in_model!==false;
+  // FFR som tillagg, bara nar reglaget ar pa. Basvardet behalls for jamforelse mot utfall.
+  r.ffr=Math.round((raw[`ffr_gain_${dur}h`]||0)*mw);
+  r.mfrr_opt_base=r.mfrr_opt;
+  if(ffrOn)r.mfrr_opt+=r.ffr;
   return r;
 }
 
@@ -420,7 +432,7 @@ export default function Dashboard(){
   const[bench,setBench]=useState(null);
   // Ljust lage ar standard - det ar lasarens vy och den bar tryckas och delas.
   const[tr,setTr]=useState(12),[isDark,setIsDark]=useState(false);
-  const[lang,setLang]=useState("sv");
+  const[lang,setLang]=useState("sv"),[ffrOn,setFfrOn]=useState(false);
   const[batMw,setBatMw]=useState(1),[batMwh,setBatMwh]=useState(2);
   const[user,setUser]=useState(null),[repOn,setRepOn]=useState(false);
   const[repEmail,setRepEmail]=useState(""),[repState,setRepState]=useState("idle");
@@ -582,7 +594,9 @@ export default function Dashboard(){
 
   const toggle=useCallback(id=>{setSel(p=>{const n=new Set(p);n.has(id)?(n.size>1&&n.delete(id)):n.add(id);return n;});},[]);
   const aD=useMemo(()=>rawData?(rawData[area]||rawData["SE3"]||Object.values(rawData)[0]||[]):null,[rawData,area]);
-  const allM=useMemo(()=>aD?aD.map(r=>tx(r,dur,mw,lang)):[],[aD,dur,mw,lang]);
+  const allM=useMemo(()=>aD?aD.map(r=>tx(r,dur,mw,lang,ffrOn)):[],[aD,dur,mw,lang,ffrOn]);
+  const ffrData=useMemo(()=>aD?aD.some(r=>r.ffr_called_h>0):false,[aD]);
+  const ffrIn=useMemo(()=>aD?aD.some(r=>r[`ffr_in_zone_${dur}h`]):false,[aD,dur]);
   const tArea=useMemo(()=>tmax?(tmax[area]||[]):[],[tmax,area]);
   const months=useMemo(()=>{
     const base=tr===0?allM:allM.slice(-tr);
@@ -636,7 +650,7 @@ export default function Dashboard(){
   const valid=useMemo(()=>{
     const p=monthsA.filter(m=>m.actualNorm>0&&m.mfrr_opt>0);
     if(!p.length)return null;
-    const dev=x=>Math.abs(x.mfrr_opt/x.actualNorm-1)*100;
+    const dev=x=>Math.abs((x.mfrr_opt_base??x.mfrr_opt)/x.actualNorm-1)*100;
     const meas=p.filter(m=>m.spreadSrc==="measured");
     const prox=p.filter(m=>m.spreadSrc!=="measured");
     const base=meas.length?meas:p;                     // mätt om det finns, annars allt
@@ -719,8 +733,16 @@ export default function Dashboard(){
           <div style={{width:1,height:18,background:t.bd,margin:"0 8px"}}/>
           <span style={{fontSize:9,color:t.dm,textTransform:"uppercase",letterSpacing:"0.08em"}}>{L.period}</span>
           {TR.map(r=><Pill key={r.k} active={tr===r.k} onClick={()=>setTr(r.k)} small t={t}>{r.l[lang]}</Pill>)}
+          {ffrData&&<><div style={{width:1,height:18,background:t.bd,margin:"0 8px"}}/>
+          <span style={{fontSize:9,color:t.dm,textTransform:"uppercase",letterSpacing:"0.08em"}}>{L.ffr}</span>
+          <Pill active={!ffrOn} onClick={()=>setFfrOn(false)} small t={t}>{L.ffrOff}</Pill>
+          <Pill active={ffrOn} onClick={()=>setFfrOn(true)} small t={t}>{L.ffrOn}</Pill></>}
           <div style={{flex:1}}/><span style={{fontSize:11,color:t.mu,fontFamily:"'JetBrains Mono'"}}>{mw} MW · {mw*dur} MWh · C/{dur}</span>
         </div>}
+        {view!=="battery"&&ffrData&&ffrOn&&(<div style={{marginBottom:16,padding:"12px 16px",background:t.card,border:`1px solid ${t.bd}`,borderRadius:8,fontSize:11,color:t.mu,lineHeight:1.55}}>
+          {L.ffrInfo}{" "}<strong style={{color:t.tx}}>{ffrIn
+            ?L.ffrAdd.replace("{v}",fmtE(months.reduce((a,m)=>a+(m.ffr||0),0)))
+            :L.ffrNone.replace("{a}",area).replace("{d}",`${dur}h`)}</strong></div>)}
         {noMfrr&&(<div style={{marginBottom:16,padding:"12px 16px",background:amb+"12",border:`1px solid ${amb}30`,borderRadius:8,fontSize:11,color:amb}}>
           ⚠ <strong>{L.noData}</strong> {L.noDataRest}</div>)}
         {view!=="battery"&&<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:16}}>

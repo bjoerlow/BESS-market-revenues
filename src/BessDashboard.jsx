@@ -66,6 +66,7 @@ const TXT={
   zone:"Elområde",dura:"Uthållighet",period:"Period",light:"☀ Ljust",dark:"● Mörkt",show:"Visa",
   loading:"Laddar data…",mo:"mån",months:"månader",last:"Senaste",allMonths:"Alla månader",eurMo:"EUR/mån",
   noData:"mFRR CM/EAM-data saknas",noDataRest:"— ladda ner CSV från mimer.svk.se → data/manual/",
+  sgmNote:"Utfallet är uppnått med GreenVoltis smart grid management: batteriet debiterades inte för full installerad effekt och har inte körts med full effekt i varje aktiverad timme. Med full effekt finns mer att hämta – Clean Horizons index räknar med att batteriet körs fullt ut.",
   ffr:"FFR",ffrOff:"Utan",ffrOn:"Med",ffrTitle:"Visa med FFR (snabb frekvensreserv)",ffrTeaser:"FFR ingår inte i siffrorna som standard. Slå på för att se vad FFR hade tillfört 2026.",
   ffrInfo:"FFR (snabb frekvensreserv) ingår inte i siffrorna som standard. FFR upphandlas en gång per år och GreenVoltis förkvalificerar nya resurser inför varje ny upphandling. Med FFR visas vad deltagande hade tillfört under 2026 års upphandlingsperiod (från 28 april), räknat på Svenska kraftnäts avropade timmar och marginalpriser och efter vad samma effekt annars hade tjänat. Clean Horizons index innehåller inte FFR.",
   ffrNone:"I {a} hade FFR inte lönat sig 2026 vid {d} – andra marknader betalade mer i de avropade timmarna. Tillägget är därför 0.",
@@ -92,7 +93,7 @@ const TXT={
   cmUp:"mFRR CM upp",cmDown:"mFRR CM ned",energy:"Energi (spot/EAM)",
   ceilSub:"Perfekt framförhållning per kvart · SoC, uthållighet och cykelbudget respekterade · referensvärde, ej uppnåeligt",
   shareCeil:"Andel av tak",convShare:"Konventionell andel",
-  hComparison:"Vår intäkt månad för månad, med Clean Horizons index och marknadens tak som referens.",
+  hComparison:"Vår intäkt månad för månad, med Clean Horizons index och marknadens tak som referens. Punkterna är faktiskt utfall från anläggning i drift.",
   hMfrr:"Hur intäkten fördelas mellan mFRR upp och ned, och vad en konventionell aggregator hade fått med samma priser.",
   hCeil:"Vad en perfekt optimerare hade tjänat med facit i hand. Visar hur stor del av marknadens värde vi faktiskt fångar.",
   hBattery:"Ange ditt batteris effekt, energi och elprisområde och se vad det hade tjänat under 2026 med GreenVoltis optimering.",
@@ -172,6 +173,7 @@ const TXT={
   zone:"Bidding zone",dura:"Duration",period:"Period",light:"☀ Light",dark:"● Dark",show:"Show",
   loading:"Loading data…",mo:"mo",months:"months",last:"Last",allMonths:"All months",eurMo:"EUR/month",
   noData:"mFRR CM/EAM data missing",noDataRest:"— download CSV from mimer.svk.se → data/manual/",
+  sgmNote:"This outcome was achieved with GreenVoltis smart grid management: the battery was not charged for its full installed capacity and has not run at full power in every activated hour. Running at full power leaves more revenue to capture – the Clean Horizon index assumes the battery runs at full capacity.",
   ffr:"FFR",ffrOff:"Without",ffrOn:"With",ffrTitle:"Show with FFR (Fast Frequency Reserve)",ffrTeaser:"FFR is not included in the figures by default. Switch on to see what FFR would have added in 2026.",
   ffrInfo:"FFR (Fast Frequency Reserve) is not included in the figures by default. FFR is procured once a year and GreenVoltis prequalifies new assets ahead of each tender. With FFR shows what participation would have added during the 2026 procurement period (from 28 April), based on Svenska kraftnät's called hours and marginal prices and net of what the same capacity would otherwise have earned. Clean Horizon's index does not include FFR.",
   ffrNone:"In {a} FFR would not have paid off in 2026 at {d} – other markets paid more in the called hours. The addition is therefore 0.",
@@ -198,7 +200,7 @@ const TXT={
   cmUp:"mFRR CM up",cmDown:"mFRR CM down",energy:"Energy (spot/EAM)",
   ceilSub:"Perfect foresight per quarter-hour · SoC, endurance and cycle budget respected · reference value, not attainable",
   shareCeil:"Share of ceiling",convShare:"Conventional share",
-  hComparison:"Our revenue month by month, with the Clean Horizon index and the market ceiling as references.",
+  hComparison:"Our revenue month by month, with the Clean Horizon index and the market ceiling as references. Dots are realised outcomes from an operating site.",
   hMfrr:"How revenue splits between mFRR up and down, and what a conventional aggregator would have earned on the same prices.",
   hCeil:"What a perfect optimiser would have earned with hindsight. Shows how much of the market value we actually capture.",
   hBattery:"Enter your battery's power, energy and bidding zone to see what it would have earned in 2026 with GreenVoltis optimisation.",
@@ -626,7 +628,7 @@ export default function Dashboard(){
   const monthsA=useMemo(()=>months.map(m=>{const a=mAct[m.ym];if(!a)return m;
     const av=a.availability==null?1:a.availability;
     return{...m,actual:Math.round(a.total/(a.mw||1)*mw),
-           actualNorm:Math.round(a.total/av/(a.mw||1)*mw),actAvail:av,actNote:a[`note_${lang}`]||a.note||""};}),
+           actualNorm:Math.round(a.total/av/(a.mw||1)*mw),actAvail:av,actNote:a[`note_${lang}`]||a.note||"",actSgm:!!a.sgm};}),
     [months,mAct,mw,lang]);
   const hasAct=monthsA.some(m=>m.actual!=null);
 
@@ -835,6 +837,9 @@ export default function Dashboard(){
           {monthsA.filter(m=>m.actAvail!=null&&m.actAvail<0.999).map(m=>(
             <div key={m.ym} style={{marginTop:6,fontSize:10.5,color:t.mu}}>
               ○ {m.label} · {L.avail} {(m.actAvail*100).toFixed(0)}% · {m.actNote} · {L.adjNote}: {fmtE(m.actualNorm)}</div>))}
+          {(()=>{const sg=monthsA.filter(m=>m.actual!=null&&m.actSgm);return sg.length>0&&(
+            <div style={{marginTop:6,fontSize:10.5,color:t.mu,lineHeight:1.6}}>
+              ◆ {sg.map(m=>m.label).join(", ")} · {L.sgmNote}</div>);})()}
           {(()=>{
             // Alternativen som KONTEXT, inte som konkurrenter: en kompakt
             // liggande ranking for hela perioden i stallet for atta staplar

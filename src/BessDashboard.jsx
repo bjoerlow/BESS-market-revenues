@@ -68,7 +68,7 @@ const TXT={
   noData:"mFRR CM/EAM-data saknas",noDataRest:"— ladda ner CSV från mimer.svk.se → data/manual/",
   sgmNote:"Utfallet är uppnått med GreenVoltis smart grid management: batteriet debiterades inte för full installerad effekt och har inte körts med full effekt i varje aktiverad timme. Med full effekt finns mer att hämta – Clean Horizons index räknar med att batteriet körs fullt ut.",
   ffr:"FFR",ffrOff:"Utan",ffrOn:"Med",ffrTitle:"Visa med FFR (snabb frekvensreserv)",ffrTeaser:"FFR ingår inte i siffrorna som standard. Slå på för att se vad FFR hade tillfört 2026.",
-  ffrInfo:"FFR (snabb frekvensreserv) ingår inte i siffrorna som standard. FFR upphandlas en gång per år och GreenVoltis förkvalificerar nya resurser inför varje ny upphandling. Med FFR visas vad deltagande hade tillfört under 2026 års upphandlingsperiod (från 28 april), räknat på Svenska kraftnäts avropade timmar och marginalpriser och efter vad samma effekt annars hade tjänat. Clean Horizons index innehåller inte FFR.",
+  ffrInfo:"FFR (snabb frekvensreserv) ingår inte i siffrorna som standard. FFR upphandlas en gång per år och GreenVoltis förkvalificerar nya resurser inför varje ny upphandling. Med FFR visas vad deltagande hade tillfört under 2026 års upphandlingsperiod (från 28 april), räknat på Svenska kraftnäts avropade timmar och marginalpriser och efter vad samma effekt annars hade tjänat.",
   ffrNone:"I {a} hade FFR inte lönat sig 2026 vid {d} – andra marknader betalade mer i de avropade timmarna. Tillägget är därför 0.",
   ffrAdd:"FFR tillför {v} under perioden.",
   ceiling:"Marknadstak",foresight:"perfekt framförhållning",ofCeil:"av tak",

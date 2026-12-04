@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T11:00:52+00:00",
-  "source_generated_at": "2026-12-02T11:58:36.878198",
+  "generated_at": "2026-12-04T08:56:09+00:00",
+  "source_generated_at": "2026-12-04T09:55:45.717398",
   "strategy": "mfrr_opt",
   "strategy_label": "GreenVoltis Multi-Market Optimization",
   "duration_h": 2,
@@ -33,13 +33,13 @@
     "note": "Raw pipeline values. The energy block (EAM + intraday) is modelled natively and calibrated against plant settlements. 2h activation volume measured on SE4 quarter-hour data (timed restore); extra intraday arbitrage excluded until in live operation (30 Nov 2026).",
     "per_zone": {
       "SE1": {
-        "raw_annual": 220264,
+        "raw_annual": 220601,
         "intraday_uplift_annual": 0,
         "eam_restore_annual": 0,
         "uplift_pct": 0.0
       },
       "SE2": {
-        "raw_annual": 171773,
+        "raw_annual": 171994,
         "intraday_uplift_annual": 0,
         "eam_restore_annual": 0,
         "uplift_pct": 0.0
@@ -51,7 +51,7 @@
         "uplift_pct": 0.0
       },
       "SE4": {
-        "raw_annual": 316161,
+        "raw_annual": 312688,
         "intraday_uplift_annual": 0,
         "eam_restore_annual": 0,
         "uplift_pct": 0.0
@@ -59,23 +59,23 @@
     }
   },
   "duration_multipliers": {
-    "1": 0.844,
+    "1": 0.846,
     "2": 1.0,
-    "3": 1.134,
-    "4": 1.269
+    "3": 1.129,
+    "4": 1.259
   },
   "duration_multipliers_by_zone": {
     "SE1": {
-      "1": 0.899,
+      "1": 0.898,
       "2": 1.0,
-      "3": 1.088,
-      "4": 1.176
+      "3": 1.087,
+      "4": 1.175
     },
     "SE2": {
-      "1": 0.856,
+      "1": 0.855,
       "2": 1.0,
-      "3": 1.126,
-      "4": 1.252
+      "3": 1.125,
+      "4": 1.251
     },
     "SE3": {
       "1": 0.76,
@@ -84,10 +84,10 @@
       "4": 1.417
     },
     "SE4": {
-      "1": 0.86,
+      "1": 0.869,
       "2": 1.0,
-      "3": 1.115,
-      "4": 1.23
+      "3": 1.096,
+      "4": 1.192
     }
   },
   "duration_benchmarked": [
@@ -129,7 +129,7 @@
   "zones": {
     "SE1": {
       "2026-01": 19330,
-      "2026-02": 16783,
+      "2026-02": 17092,
       "2026-03": 21783,
       "2026-04": 23635,
       "2026-05": 19417,
@@ -142,7 +142,7 @@
     },
     "SE2": {
       "2026-01": 19807,
-      "2026-02": 17061,
+      "2026-02": 17263,
       "2026-03": 18650,
       "2026-04": 11581,
       "2026-05": 15256,
@@ -173,11 +173,11 @@
       "2026-04": 17576,
       "2026-05": 21310,
       "2026-06": 22170,
-      "2026-07": 27296,
+      "2026-07": 27221,
       "2026-08": 17636,
       "2026-09": 26427,
-      "2026-10": 47090,
-      "2026-11": 41792
+      "2026-10": 45976,
+      "2026-11": 39798
     }
   }
 }

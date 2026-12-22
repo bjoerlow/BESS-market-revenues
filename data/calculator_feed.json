@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T08:56:09+00:00",
-  "source_generated_at": "2026-12-04T09:55:45.717398",
+  "generated_at": "2026-12-22T13:15:44+00:00",
+  "source_generated_at": "2026-12-22T14:15:44.078569",
   "strategy": "mfrr_opt",
   "strategy_label": "GreenVoltis Multi-Market Optimization",
   "duration_h": 2,
@@ -59,7 +59,7 @@
     }
   },
   "duration_multipliers": {
-    "1": 0.846,
+    "1": 0.86,
     "2": 1.0,
     "3": 1.129,
     "4": 1.259
@@ -78,7 +78,7 @@
       "4": 1.251
     },
     "SE3": {
-      "1": 0.76,
+      "1": 0.818,
       "2": 1.0,
       "3": 1.208,
       "4": 1.417

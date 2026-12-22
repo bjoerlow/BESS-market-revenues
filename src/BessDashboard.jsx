@@ -175,7 +175,7 @@ const TXT={
   noData:"mFRR CM/EAM data missing",noDataRest:"— download CSV from mimer.svk.se → data/manual/",
   sgmNote:"This outcome was achieved with GreenVoltis smart grid management: the battery was not charged for its full installed capacity and has not run at full power in every activated hour. Running at full power leaves more revenue to capture – the Clean Horizon index assumes the battery runs at full capacity.",
   ffr:"FFR",ffrOff:"Without",ffrOn:"With",ffrTitle:"Show with FFR (Fast Frequency Reserve)",ffrTeaser:"FFR is not included in the figures by default. Switch on to see what FFR would have added in 2026.",
-  ffrInfo:"FFR (Fast Frequency Reserve) is not included in the figures by default. FFR is procured once a year and GreenVoltis prequalifies new assets ahead of each tender. With FFR shows what participation would have added during the 2026 procurement period (from 28 April), based on Svenska kraftnät's called hours and marginal prices and net of what the same capacity would otherwise have earned. Clean Horizon's index does not include FFR.",
+  ffrInfo:"FFR (Fast Frequency Reserve) is not included in the figures by default. FFR is procured once a year and GreenVoltis prequalifies new assets ahead of each tender. With FFR shows what participation would have added during the 2026 procurement period (from 28 April), based on Svenska kraftnät's called hours and marginal prices and net of what the same capacity would otherwise have earned.",
   ffrNone:"In {a} FFR would not have paid off in 2026 at {d} – other markets paid more in the called hours. The addition is therefore 0.",
   ffrAdd:"FFR adds {v} over the period.",
   ceiling:"Market ceiling",foresight:"perfect foresight",ofCeil:"of ceiling",
